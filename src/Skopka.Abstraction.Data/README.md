@@ -23,9 +23,11 @@ var back2 = b64url.FromBase64Url();
 
 ## Documentation
 
-- [Source documentation](https://github.com/skopka/abstraction/blob/v0.2.0/documentation/Base64.md)
+- [Source documentation](https://github.com/skopka/abstraction/blob/v0.2.1/documentation/Base64.md)
 
-Guides and API reference cover version **0.2.0**:
+Version 0.2.1 updates build tooling and preserves the 0.2.0 API.
+
+Guides and API reference
 
 - [Product overview (English)](https://products.skopka.ru/en/abstraction/index.html)
 - [English guide](https://products.skopka.ru/guides/en/abstraction.html)

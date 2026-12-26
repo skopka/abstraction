@@ -27,3 +27,11 @@ Initial release.
   - Base64 / Base64Url helpers (`ToBase64`, `FromBase64`, `ToBase64Url`, `FromBase64Url`)
   - Support for `byte[]` and `ReadOnlySpan<byte>` encoding
   - URL-safe Base64 encoding without padding (`=`) and with `-`/`_` substitutions
+
+## 0.2.1
+
+### Fixed
+
+- Use the Source Link implementation included with the .NET SDK to avoid Microsoft.Build.Tasks.Git 8.0.0 (GHSA-23fw-v26w-5fgq).
+- Require .NET SDK 10.0.116 or a later patch in the 10.0.1xx band for source builds. Audit direct and transitive NuGet packages.
+- Update the test SDK and xUnit adapter. Public APIs and runtime dependencies are unchanged.
