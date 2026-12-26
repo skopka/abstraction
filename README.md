@@ -10,7 +10,7 @@ A small collection of reusable .NET abstractions and primitives.
 
 ## Documentation
 
-Version 0.2.1 updates build tooling and preserves the 0.2.0 API.
+Version 0.2.2 updates build tooling and preserves the 0.2.0 API.
 
 Guides and API reference
 

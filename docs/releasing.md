@@ -1,4 +1,28 @@
-# Release documentation checklist
+# Releasing Skopka.Abstraction
+
+## NuGet Trusted Publishing
+
+Configure the GitHub Actions environment `release` for version tags and restrict
+who can publish. In the NuGet.org account `Skopka`, create a GitHub Trusted
+Publishing policy for repository owner `skopka`, repository `abstraction`,
+workflow `release.yml` and environment `release`. Select the owner of the
+four packages, scope the policy to `Skopka.Abstraction*` and allow new versions
+of existing packages. See [NuGet Trusted Publishing](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing).
+
+Push a stable annotated `vX.Y.Z` tag on a verified commit reachable from
+`main`. The [release workflow](../.github/workflows/release.yml) validates
+the version, tests the solution and checks the four packages and three symbol
+packages. Only the NuGet job can request a GitHub OIDC token. It exchanges
+that token for a short-lived key using `NuGet/login`. No repository API key
+is required. The GitHub release job attaches the same artifacts once all four
+package versions are available on NuGet.org.
+
+If authentication fails before the first upload, correct the policy and
+re-run the failed jobs for the same tag. If any package was published,
+check all four IDs and symbols before preparing a new patch version.
+Never move a published tag or overwrite a package.
+
+## Release documentation checklist
 
 The existing [release workflow](../.github/workflows/release.yml) defines package publication. For documentation synchronization, follow [AGENTS.md](../AGENTS.md#products-documentation-synchronization) and the canonical [Products workflow](https://git.skopka.ru/skopka/products/src/branch/main/docs/documentation-workflow.md): prepare consumer-facing documentation before release; verify the GitHub tag and every NuGet package before updating the Products pin; build, deploy and verify the site; and report any remaining publication or deployment stage.
 

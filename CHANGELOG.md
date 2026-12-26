@@ -35,3 +35,9 @@ Initial release.
 - Use the Source Link implementation included with the .NET SDK to avoid Microsoft.Build.Tasks.Git 8.0.0 (GHSA-23fw-v26w-5fgq).
 - Require .NET SDK 10.0.116 or a later patch in the 10.0.1xx band for source builds. Audit direct and transitive NuGet packages.
 - Update the test SDK and xUnit adapter. Public APIs and runtime dependencies are unchanged.
+
+## 0.2.2
+
+- Publish the four packages through NuGet Trusted Publishing with GitHub OIDC.
+- Include the build fixes from 0.2.1, which was tagged but never published to NuGet.org.
+- Preserve the public API and runtime dependencies of 0.2.0.

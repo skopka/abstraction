@@ -20,9 +20,9 @@ dotnet add package Skopka.Abstraction.Serialization
 
 ## Documentation
 
-- [Source documentation](https://github.com/skopka/abstraction/blob/v0.2.1/documentation/Optional.md)
+- [Source documentation](https://github.com/skopka/abstraction/blob/v0.2.2/documentation/Optional.md)
 
-Version 0.2.1 updates build tooling and preserves the 0.2.0 API.
+Version 0.2.2 updates build tooling and preserves the 0.2.0 API.
 
 Guides and API reference
 
