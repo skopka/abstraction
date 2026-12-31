@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+    <Using Include="Xunit" />
+    <ProjectReference Include="../../src/Skopka.Abstraction.Notifications.Webhook/Skopka.Abstraction.Notifications.Webhook.csproj" />
+    <ProjectReference Include="../../src/Skopka.Abstraction.Notifications.Telegram/Skopka.Abstraction.Notifications.Telegram.csproj" />
+    <ProjectReference Include="../../src/Skopka.Abstraction.Notifications.Firebase/Skopka.Abstraction.Notifications.Firebase.csproj" />
+    <ProjectReference Include="../../src/Skopka.Abstraction.Notifications.WebPush/Skopka.Abstraction.Notifications.WebPush.csproj" />
+    <ProjectReference Include="../../src/Skopka.Abstraction.Notifications.Email/Skopka.Abstraction.Notifications.Email.csproj" />
+    <ProjectReference Include="../../src/Skopka.Abstraction.Notifications.Windows/Skopka.Abstraction.Notifications.Windows.csproj" />
+  </ItemGroup>
+</Project>

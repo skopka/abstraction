@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../src/Skopka.Abstraction.Notifications.Web/wwwroot/notifications.css" Link="notifications.css" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="browser.cjs" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../src/Skopka.Abstraction.Notifications.Web/wwwroot/notifications.js" Link="notifications.js" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="../../src/Skopka.Abstraction.Notifications.SignalR/Skopka.Abstraction.Notifications.SignalR.csproj" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../../src/Skopka.Abstraction.Notifications.AspNetCore/Skopka.Abstraction.Notifications.AspNetCore.csproj" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+  </ItemGroup>
+</Project>

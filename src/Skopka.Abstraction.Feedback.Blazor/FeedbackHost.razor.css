@@ -1,0 +1,25 @@
+.sk-feedback-host {
+    position: fixed;
+    inset-inline-end: max(1rem,env(safe-area-inset-right));
+    bottom: max(1rem,env(safe-area-inset-bottom));
+    width: min(24rem,calc(100vw - 2rem));
+    display: grid;
+    gap: .6rem;
+    z-index: var(--sk-feedback-layer,1000);
+}
+.sk-feedback-host > div {
+    border-radius: .75rem;
+    background: var(--sk-feedback-surface,#172f39);
+    color: var(--sk-feedback-color,white);
+    padding: .8rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    overflow-wrap: anywhere;
+}
+.sk-feedback-host [data-status=Error] {background:var(--sk-feedback-error,#862a24)}
+.sk-feedback-host [data-status=Success] {background:var(--sk-feedback-success,#10654c)}
+.sk-feedback-host [data-status=Warning] {background:var(--sk-feedback-warning,#794800)}
+button {margin-inline-start:auto;color:inherit;background:none;border:none;font-size:1.5rem;cursor:pointer;min-width:2.5rem;min-height:2.5rem}
+progress {max-width:35%;accent-color:currentColor}
+@media (prefers-reduced-motion:reduce) { progress:indeterminate { display:none } }

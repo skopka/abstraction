@@ -1,0 +1,47 @@
+{
+  "name": "@skopka/feedback-react",
+  "version": "0.3.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./feedback.js": {
+      "types": "./feedback.d.ts",
+      "default": "./feedback.js"
+    },
+    "./feedback.css": "./feedback.css"
+  },
+  "files": [
+    "index.js",
+    "feedback.js",
+    "feedback.css",
+    "README.md",
+    "LICENSE",
+    "index.d.ts",
+    "feedback.d.ts"
+  ],
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "esbuild": "0.25.12",
+    "playwright": "^1.55.1",
+    "@types/react": "^19.0.0",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "Apache-2.0",
+  "description": "Accessible operation feedback, form guards and React bindings",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/skopka/abstraction.git",
+    "directory": "web/feedback"
+  },
+  "types": "./index.d.ts"
+}

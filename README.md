@@ -2,7 +2,7 @@
 
 A small collection of reusable .NET abstractions and primitives.
 
-> Current focus: **OperationResult** (success/failure + typed value + composable extensions).
+**0.3.0** adds operation feedback and user notifications across 15 optional and core modules.
 
 [`Changelog`](CHANGELOG.md)
 
@@ -10,7 +10,7 @@ A small collection of reusable .NET abstractions and primitives.
 
 ## Documentation
 
-Version 0.2.2 updates build tooling and preserves the 0.2.0 API.
+Version 0.3.0 preserves the Data, OperationResult and Serialization APIs.
 
 Guides and API reference
 
@@ -36,7 +36,7 @@ Documentation:
 ### Skopka.Abstraction.Serialization
 Serialization-related primitives and helpers.
 
-> This package is named **Serialization**.  
+> This package is named **Serialization**.
 > Currently it provides one feature: `Optional<T>` (tri-state wrapper: Missing vs Null vs Value) plus JSON support.
 
 - `Optional<T>`: tri-state wrapper for partial updates and “presence” tracking
@@ -56,10 +56,21 @@ Data helpers.
 Documentation:
 - [`Encoding: Base64 / Base64Url`](documentation/Base64.md)
 
-### Skopka.Abstraction
-Meta-package that references and ships **all** packages from this repository in a single dependency.
+### Feedback and Notifications
 
-- Use it if you want “everything from Skopka.Abstraction” without adding individual packages.
+Use **Feedback** for progress, confirmation, cancellation and safe localized results.
+Use **Notifications** for a recipient's inbox, optional persistence, scheduling and delivery.
+Install only the renderer or provider you need. The implementation is open source under Apache 2.0.
+
+- [Installation, package matrix and working examples](documentation/Feedback-Notifications.md)
+- [Установка и примеры на русском](documentation/Feedback-Notifications.ru.md)
+- [Local browser demo](samples/LocalDemo/Program.cs) and [console example](samples/Console/Program.cs)
+- [React and JavaScript](web/feedback/README.md)
+
+### Skopka.Abstraction
+
+The meta-package includes Data, Serialization, OperationResult, Feedback.Core
+and Notifications.Core. Database, UI and delivery integrations are separate packages.
 
 ---
 

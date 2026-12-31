@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <EnableDefaultCssItems>false</EnableDefaultCssItems>
+    <Description>Feedback Blazor for Skopka.Abstraction.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Skopka.Abstraction.Feedback.Core/Skopka.Abstraction.Feedback.Core.csproj" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

@@ -1,4 +1,4 @@
-﻿name: Release
+name: Release
 
 on:
   push:
@@ -60,11 +60,24 @@ jobs:
           VERSION: ${{ steps.version.outputs.value }}
         run: |
           dotnet pack Skopka.Abstraction.slnx -c Release --no-build -p:Version="$VERSION" -o artifacts
+          web="artifacts/Skopka.Abstraction.Feedback.Web.$VERSION.nupkg"
+          for file in index.js feedback.js feedback.css; do
+            unzip -p "$web" "staticwebassets/$file" | cmp - "web/feedback/$file"
+          done
+          for file in index.js feedback.js feedback.css index.d.ts feedback.d.ts package.json; do
+            unzip -p "$web" "react/$file" | cmp - "web/feedback/$file"
+          done
           expected=("Skopka.Abstraction.$VERSION.nupkg")
-          for suffix in Data OperationResult Serialization; do
+          for suffix in Data OperationResult Serialization Feedback.Core Feedback.Web Feedback.Blazor Feedback.Maui Notifications.Core Notifications.AspNetCore Notifications.SignalR Notifications.EntityFrameworkCore Notifications.Web Notifications.WebPush Notifications.Email Notifications.Telegram Notifications.Firebase Notifications.Webhook Notifications.Windows; do
             expected+=("Skopka.Abstraction.$suffix.$VERSION.nupkg" "Skopka.Abstraction.$suffix.$VERSION.snupkg")
           done
           diff -u <(printf '%s\n' "${expected[@]}" | sort) <(find artifacts -type f -printf '%P\n' | sort)
+
+      - name: Package the standalone browser and React adapter
+        working-directory: web/feedback
+        run: |
+          npm pack --ignore-scripts --pack-destination ../../artifacts
+          test -s ../../artifacts/skopka-feedback-react-$(node -p "require('./package.json').version").tgz
 
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
@@ -84,7 +97,26 @@ jobs:
       id-token: write
     env:
       VERSION: ${{ needs.validate.outputs.version }}
-      PACKAGES: Skopka.Abstraction.Data Skopka.Abstraction.OperationResult Skopka.Abstraction.Serialization Skopka.Abstraction
+      PACKAGES: >-
+        Skopka.Abstraction.Data
+        Skopka.Abstraction.OperationResult
+        Skopka.Abstraction.Serialization
+        Skopka.Abstraction.Feedback.Core
+        Skopka.Abstraction.Feedback.Web
+        Skopka.Abstraction.Feedback.Blazor
+        Skopka.Abstraction.Feedback.Maui
+        Skopka.Abstraction.Notifications.Core
+        Skopka.Abstraction.Notifications.AspNetCore
+        Skopka.Abstraction.Notifications.SignalR
+        Skopka.Abstraction.Notifications.EntityFrameworkCore
+        Skopka.Abstraction.Notifications.Web
+        Skopka.Abstraction.Notifications.WebPush
+        Skopka.Abstraction.Notifications.Email
+        Skopka.Abstraction.Notifications.Telegram
+        Skopka.Abstraction.Notifications.Firebase
+        Skopka.Abstraction.Notifications.Webhook
+        Skopka.Abstraction.Notifications.Windows
+        Skopka.Abstraction
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -163,3 +195,4 @@ jobs:
           files: |
             artifacts/*.nupkg
             artifacts/*.snupkg
+            artifacts/*.tgz

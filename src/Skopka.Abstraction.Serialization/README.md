@@ -1,4 +1,4 @@
-﻿# Skopka.Abstraction.Serialization
+# Skopka.Abstraction.Serialization
 
 Serialization-related primitives and helpers.
 
@@ -20,9 +20,9 @@ dotnet add package Skopka.Abstraction.Serialization
 
 ## Documentation
 
-- [Source documentation](https://github.com/skopka/abstraction/blob/v0.2.2/documentation/Optional.md)
+- [Source documentation](https://github.com/skopka/abstraction/blob/v0.3.0/documentation/Optional.md)
 
-Version 0.2.2 updates build tooling and preserves the 0.2.0 API.
+Version 0.3.0 preserves the Data, OperationResult and Serialization APIs.
 
 Guides and API reference
 

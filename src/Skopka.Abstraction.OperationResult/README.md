@@ -1,4 +1,4 @@
-﻿# Skopka.Abstraction.OperationResult
+# Skopka.Abstraction.OperationResult
 
 Lightweight `OperationResult` / `OperationResult<T>` primitives for representing success/failure outcomes with structured errors and composable extensions.
 
@@ -27,9 +27,9 @@ var id = CreateUser("John")
 
 ## Documentation
 
-- [Source documentation](https://github.com/skopka/abstraction/blob/v0.2.2/documentation/OperationResult.md)
+- [Source documentation](https://github.com/skopka/abstraction/blob/v0.3.0/documentation/OperationResult.md)
 
-Version 0.2.2 updates build tooling and preserves the 0.2.0 API.
+Version 0.3.0 preserves the Data, OperationResult and Serialization APIs.
 
 Guides and API reference
 

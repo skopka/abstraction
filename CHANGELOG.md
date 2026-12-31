@@ -1,4 +1,12 @@
-﻿# Changelog
+# Changelog
+
+## 0.3.0
+
+- Add Feedback.Core, Web, Blazor, Maui and the React adapter with localized operation states.
+- Add Notifications.Core, EntityFrameworkCore, AspNetCore, SignalR, Web and six delivery adapters.
+- Extend the meta-package with the two lightweight cores. All provider and framework dependencies stay optional.
+- Add a local package consumer, HTTP, browser, concurrency and delivery tests. No automatic migration or deployment.
+
 
 ## 0.1.0
 

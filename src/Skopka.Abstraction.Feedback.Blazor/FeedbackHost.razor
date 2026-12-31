@@ -1,0 +1,51 @@
+@using Microsoft.AspNetCore.Components.Web
+@implements IDisposable
+@namespace Skopka.Abstraction.Feedback.Blazor
+
+<div class="sk-feedback-host">
+    @if (queue is { IsBusy: true })
+    {
+        <div class="sk-activity" role="status">
+            @if (queue.Progress?.Fraction is double fraction)
+            {
+                <progress value="@fraction.ToString(System.Globalization.CultureInfo.InvariantCulture)" max="1" aria-label="@BusyText"></progress>
+            }
+            else
+            {
+                <progress aria-label="@BusyText"></progress>
+            }
+            <span>@(queue.Progress?.Text ?? BusyText)</span>
+        </div>
+    }
+    @if (queue?.Current is { } item)
+    {
+        <div @key="item" data-status="@item.Status" role="@(item.Status == FeedbackStatus.Error ? "alert" : "status")">
+            <span>@item.Text</span>
+            <button type="button" aria-label="@CloseText" @onclick="queue.Dismiss">×</button>
+        </div>
+    }
+</div>
+
+@code {
+    /// <summary>Per-view or per-circuit feedback source.</summary>
+    [Parameter, EditorRequired] public FeedbackRunner Runner { get; set; } = default!;
+    /// <summary>Localized activity label.</summary>
+    [Parameter] public string BusyText { get; set; } = "Working…";
+    /// <summary>Accessible dismissal label.</summary>
+    [Parameter] public string CloseText { get; set; } = "Dismiss";
+    private FeedbackRunner? source;
+    private FeedbackQueue? queue;
+
+    /// <inheritdoc/>
+    protected override void OnParametersSet()
+    {
+        if (source == Runner) return;
+        queue?.Dispose();
+        source = Runner;
+        queue = new(Runner);
+        queue.Changed += Render;
+    }
+    private void Render() => _ = InvokeAsync(StateHasChanged);
+    /// <inheritdoc/>
+    public void Dispose() => queue?.Dispose();
+}

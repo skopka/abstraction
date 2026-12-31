@@ -6,20 +6,21 @@ Configure the GitHub Actions environment `release` for version tags and restrict
 who can publish. In the NuGet.org account `Skopka`, create a GitHub Trusted
 Publishing policy for repository owner `skopka`, repository `abstraction`,
 workflow `release.yml` and environment `release`. Select the owner of the
-four packages, scope the policy to `Skopka.Abstraction*` and allow new versions
-of existing packages. See [NuGet Trusted Publishing](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing).
+packages, scope the policy to `Skopka.Abstraction*` and verify all IDs are owned by the publisher.
+Before the first coordinated release, arrange publication rights for each new ID.
+An existing-versions-only policy cannot bootstrap new package IDs. See [NuGet Trusted Publishing](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing).
 
 Push a stable annotated `vX.Y.Z` tag on a verified commit reachable from
 `main`. The [release workflow](../.github/workflows/release.yml) validates
-the version, tests the solution and checks the four packages and three symbol
+the version, tests the solution and checks 19 packages and 18 symbol
 packages. Only the NuGet job can request a GitHub OIDC token. It exchanges
 that token for a short-lived key using `NuGet/login`. No repository API key
-is required. The GitHub release job attaches the same artifacts once all four
+is required. The GitHub release job attaches the same artifacts once all
 package versions are available on NuGet.org.
 
 If authentication fails before the first upload, correct the policy and
 re-run the failed jobs for the same tag. If any package was published,
-check all four IDs and symbols before preparing a new patch version.
+check all IDs and symbols before preparing a new patch version.
 Never move a published tag or overwrite a package.
 
 ## Release documentation checklist
@@ -60,3 +61,11 @@ failure may be retried using the same unchanged tag; corrected content requires
 another higher site version. This instruction does not authorize new library or
 NuGet releases. Do not create an empty Products release for instructions-only
 changes or an update with no published documentation changes.
+
+## Feedback and Notifications
+
+Run the [local candidate checks](../documentation/Feedback-Notifications.md) first.
+Feedback.Web includes the React adapter. The workflow also attaches a standalone npm tarball to GitHub Releases.
+Review the tarball with `npm pack --dry-run` inside `web/feedback`.
+The release allowlist deliberately names each project and puts the meta-package last.
+The mobile adapter targets the .NET 10 reference assembly, device UI tests require a MAUI host.

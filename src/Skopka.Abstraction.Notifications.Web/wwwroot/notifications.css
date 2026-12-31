@@ -1,0 +1,165 @@
+.sk-notifications-bell,
+.sk-notifications-panel {
+  --sk-line: var(--sk-notifications-border, #dce3e6);
+  --sk-accent: var(--sk-notifications-accent, #12624f);
+  --sk-paper: var(--sk-notifications-background, #fff);
+  box-sizing: border-box;
+  color: var(--sk-notifications-color, #18323d);
+  background: var(--sk-paper);
+  font:
+    400 0.9375rem/1.45 system-ui,
+    sans-serif;
+}
+.sk-notifications-bell,
+.sk-notifications-panel button {
+  background: var(--sk-paper);
+  color: var(--sk-accent);
+  border: 1px solid var(--sk-line);
+  border-radius: 0.6rem;
+  padding: 0.42rem 0.76rem;
+  min-height: 2.5rem;
+  cursor: pointer;
+  font:
+    600 0.85rem/1.35 system-ui,
+    sans-serif;
+}
+.sk-notifications-bell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.56rem;
+}
+.sk-notifications-bell::before {
+  content: '';
+  display: inline-block;
+  box-sizing: border-box;
+  width: 0.96rem;
+  height: 1rem;
+  border: 0.12rem solid currentColor;
+  border-radius: 0.7rem 0.7rem 0.2rem 0.2rem;
+  box-shadow: 0 0.45rem 0 -0.36rem currentColor;
+  transform: translateY(-0.1rem);
+}
+.sk-notifications-bell[aria-expanded='true'],
+.sk-notifications-panel button[type='submit'] {
+  background: var(--sk-accent);
+  border-color: var(--sk-accent);
+  color: var(--sk-paper);
+}
+.sk-notifications-panel {
+  position: fixed;
+  z-index: var(--sk-notifications-layer, 900);
+  top: var(--sk-notifications-top, 3.8rem);
+  inset-inline-end: 0.65rem;
+  width: min(30rem, calc(100vw - 1.3rem));
+  max-height: calc(100dvh - var(--sk-notifications-top, 3.8rem) - 1rem);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--sk-line);
+  border-radius: 1rem;
+  box-shadow:
+    0 0.85rem 2.8rem #16313a1f,
+    0 2px 6px #16313a0f;
+  padding: 1rem;
+}
+.sk-notifications-panel[hidden],
+.sk-notifications-panel [hidden],
+.sk-notifications-panel [role='status']:empty {
+  display: none;
+}
+.sk-notifications-panel input {
+  accent-color: var(--sk-accent);
+}
+.sk-notifications-panel a {
+  color: var(--sk-accent);
+  text-underline-offset: 0.2em;
+}
+.sk-notifications-panel label {
+  font-size: 0.875rem;
+  display: block;
+  padding-block: 0.3rem;
+}
+.sk-notifications-list {
+  list-style: none;
+  margin: 0.5rem 0;
+  padding: 0;
+  max-height: 46vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.sk-notifications-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sk-notifications-list > li {
+  border-top: 1px solid var(--sk-line);
+}
+.sk-notifications-list li {
+  padding: 0.75rem 0 0.45rem;
+}
+.sk-notifications-list li:not([data-read]) > strong {
+  color: var(--sk-accent);
+  font-size: 0.8rem;
+}
+.sk-notifications-list [data-read='false'] > strong:before {
+  content: '';
+  display: inline-block;
+  background: var(--sk-accent);
+  border-radius: 100%;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline-end: 0.5rem;
+}
+.sk-notifications-list p {
+  margin: 0.28rem 0;
+  white-space: pre-line;
+}
+.sk-notifications-list .sk-notifications-meta {
+  font-size: 0.8rem;
+  color: var(--sk-notifications-muted, #52656e);
+}
+.sk-notifications-list button {
+  border: none;
+  margin-inline-end: 0.55rem;
+  padding: 0.3rem;
+}
+.sk-notifications-list button:last-child {
+  color: var(--sk-notifications-danger, #9d342a);
+}
+.sk-notifications-panel button:hover:enabled {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.sk-notifications-panel button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.sk-notifications-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border-top: 1px solid var(--sk-line);
+  padding-top: 0.87rem;
+}
+.sk-notifications-preferences label {
+  margin-top: 0.5rem;
+}
+.sk-notifications-preferences input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.55rem;
+  border: 1px solid var(--sk-line);
+  border-radius: 0.5rem;
+  background: var(--sk-paper);
+  color: inherit;
+  font: inherit;
+}
+.sk-notifications-preferences button {
+  margin-top: 0.65rem;
+}
+.sk-notifications-panel :focus-visible,
+.sk-notifications-bell:focus-visible {
+  outline: 3px solid var(--sk-notifications-focus, #005fcc);
+  outline-offset: 2px;
+}

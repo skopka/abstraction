@@ -1,0 +1,88 @@
+[data-sk-feedback] {
+  --sk-feedback-accent: #529ef1;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  font: 500 0.94rem/1.45 var(--sk-feedback-font, system-ui, sans-serif);
+}
+[data-sk-feedback]:not([data-sk-feedback='inline']) {
+  display: grid;
+  position: fixed;
+  z-index: var(--sk-feedback-layer, 1000);
+  width: min(25rem, calc(100vw - 2rem));
+  pointer-events: none;
+}
+[data-sk-feedback^='bottom'] {
+  bottom: max(1rem, env(safe-area-inset-bottom));
+}
+[data-sk-feedback^='top'] {
+  top: max(1rem, env(safe-area-inset-top));
+}
+[data-sk-feedback$='end'] {
+  inset-inline-end: 1rem;
+}
+[data-sk-feedback$='start'] {
+  inset-inline-start: 1rem;
+}
+.sk-feedback,
+.sk-feedback-activity {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block: 0.45rem;
+  border-inline-start: 0.3rem solid var(--sk-feedback-accent);
+  padding: 0.75rem 1rem;
+  border-radius: 0.8rem;
+  color: var(--sk-feedback-ink, #fff);
+  background: var(--sk-feedback-surface, #182f38);
+  box-shadow: 0 0.4rem 1.5rem #09182726;
+  pointer-events: auto;
+}
+.sk-feedback-activity[hidden] {
+  display: none;
+}
+.sk-feedback span,
+.sk-feedback-activity span {
+  flex: 1;
+  min-width: 0;
+}
+.sk-feedback-activity small {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.sk-feedback-activity progress {
+  max-width: 24%;
+  accent-color: var(--sk-feedback-accent);
+}
+.sk-feedback--error {
+  --sk-feedback-accent: var(--sk-feedback-error, #ff887e);
+}
+.sk-feedback--success {
+  --sk-feedback-accent: var(--sk-feedback-success, #56d4a9);
+}
+.sk-feedback--warning {
+  --sk-feedback-accent: var(--sk-feedback-warning, #ffc657);
+}
+.sk-feedback button {
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.sk-feedback button[aria-label] {
+  font-size: 1.375rem;
+}
+.sk-feedback button:hover {
+  background: #ffffff20;
+}
+.sk-feedback button:focus-visible {
+  outline: 2px solid currentColor;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-feedback-activity progress:indeterminate {
+    display: none;
+  }
+}

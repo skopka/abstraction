@@ -1,6 +1,6 @@
-﻿# Skopka.Abstraction
+# Skopka.Abstraction
 
-Meta-package that references all Skopka.Abstraction packages.
+Lightweight meta-package. UI, database and delivery integrations are separate opt-in packages.
 
 ## Install
 
@@ -10,12 +10,16 @@ dotnet add package Skopka.Abstraction
 
 ## Included packages
 
+- `Skopka.Abstraction.Feedback.Core` — operation state and localized results
+- `Skopka.Abstraction.Notifications.Core` — in-process inbox and delivery scheduler
+
+- Skopka.Abstraction.Data
 - Skopka.Abstraction.OperationResult
 - Skopka.Abstraction.Serialization
 
 ## Documentation
 
-Version 0.2.2 updates build tooling and preserves the 0.2.0 API.
+See [Feedback and Notifications](https://github.com/skopka/abstraction/blob/v0.3.0/documentation/Feedback-Notifications.md) for examples and the available UI and delivery packages.
 
 Guides and API reference
 

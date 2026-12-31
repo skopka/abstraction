@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Description>Feedback Web for Skopka.Abstraction.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Skopka.Abstraction.Feedback.Core/Skopka.Abstraction.Feedback.Core.csproj" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../web/feedback/index.js;../../web/feedback/feedback.js;../../web/feedback/feedback.css;../../web/feedback/*.d.ts;../../web/feedback/package.json;../../web/feedback/LICENSE;../../web/feedback/README.md" Pack="true" PackagePath="react/" />
+  </ItemGroup>
+</Project>

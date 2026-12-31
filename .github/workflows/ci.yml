@@ -1,4 +1,4 @@
-﻿name: CI
+name: CI
 
 on:
   push:
@@ -21,5 +21,23 @@ jobs:
       - name: Build
         run: dotnet build -c Release --no-restore
 
-      - name: Test
-        run: dotnet test -c Release --no-build
+      - name: Install browser test dependencies
+        working-directory: web/feedback
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Test packages and browser adapters
+        env:
+          SKOPKA_BROWSER_TESTS: '1'
+          NODE_PATH: ${{ github.workspace }}/web/feedback/node_modules
+        run: |
+          dotnet test -c Release --no-build
+          npm test --prefix web/feedback
+          npm pack --dry-run ./web/feedback
+      - name: Validate packed consumers
+        run: |
+          dotnet pack -c Release --no-restore -p:Version=0.3.0 -o artifacts/nuget
+          dotnet restore samples/LocalDemo --source artifacts/nuget --source https://api.nuget.org/v3/index.json
+          dotnet run --no-restore --project samples/LocalDemo -- --check
+          dotnet publish samples/LocalDemo -c Release --no-restore -o artifacts/site
+          node samples/LocalDemo/check.cjs

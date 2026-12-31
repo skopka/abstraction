@@ -1,9 +1,29 @@
 <Solution>
   <Project Path="src/Skopka.Abstraction.Data/Skopka.Abstraction.Data.csproj" />
+  <Project Path="src/Skopka.Abstraction.Feedback.Blazor/Skopka.Abstraction.Feedback.Blazor.csproj" />
+  <Project Path="src/Skopka.Abstraction.Feedback.Core/Skopka.Abstraction.Feedback.Core.csproj" />
+  <Project Path="src/Skopka.Abstraction.Feedback.Maui/Skopka.Abstraction.Feedback.Maui.csproj" />
+  <Project Path="src/Skopka.Abstraction.Feedback.Web/Skopka.Abstraction.Feedback.Web.csproj" />
+  <Project Path="src/Skopka.Abstraction.Notifications.AspNetCore/Skopka.Abstraction.Notifications.AspNetCore.csproj" />
+  <Project Path="src/Skopka.Abstraction.Notifications.Core/Skopka.Abstraction.Notifications.Core.csproj" />
+  <Project Path="src/Skopka.Abstraction.Notifications.Email/Skopka.Abstraction.Notifications.Email.csproj" />
+  <Project Path="src/Skopka.Abstraction.Notifications.EntityFrameworkCore/Skopka.Abstraction.Notifications.EntityFrameworkCore.csproj" />
+  <Project Path="src/Skopka.Abstraction.Notifications.Firebase/Skopka.Abstraction.Notifications.Firebase.csproj" />
+  <Project Path="src/Skopka.Abstraction.Notifications.SignalR/Skopka.Abstraction.Notifications.SignalR.csproj" />
+  <Project Path="src/Skopka.Abstraction.Notifications.Telegram/Skopka.Abstraction.Notifications.Telegram.csproj" />
+  <Project Path="src/Skopka.Abstraction.Notifications.Web/Skopka.Abstraction.Notifications.Web.csproj" />
+  <Project Path="src/Skopka.Abstraction.Notifications.Webhook/Skopka.Abstraction.Notifications.Webhook.csproj" />
+  <Project Path="src/Skopka.Abstraction.Notifications.WebPush/Skopka.Abstraction.Notifications.WebPush.csproj" />
+  <Project Path="src/Skopka.Abstraction.Notifications.Windows/Skopka.Abstraction.Notifications.Windows.csproj" />
   <Project Path="src/Skopka.Abstraction.OperationResult/Skopka.Abstraction.OperationResult.csproj" />
   <Project Path="src/Skopka.Abstraction.Serialization/Skopka.Abstraction.Serialization.csproj" />
   <Project Path="src/Skopka.Abstraction/Skopka.Abstraction.csproj" />
   <Project Path="test/Skopka.Abstraction.Data.Tests/Skopka.Abstraction.Data.Tests.csproj" />
+  <Project Path="test/Skopka.Abstraction.Feedback.Hosts.Tests/Skopka.Abstraction.Feedback.Hosts.Tests.csproj" />
+  <Project Path="test/Skopka.Abstraction.Feedback.Tests/Skopka.Abstraction.Feedback.Tests.csproj" />
+  <Project Path="test/Skopka.Abstraction.Notifications.Channels.Tests/Skopka.Abstraction.Notifications.Channels.Tests.csproj" />
+  <Project Path="test/Skopka.Abstraction.Notifications.Tests/Skopka.Abstraction.Notifications.Tests.csproj" />
+  <Project Path="test/Skopka.Abstraction.Notifications.Web.Tests/Skopka.Abstraction.Notifications.Web.Tests.csproj" />
   <Project Path="test/Skopka.Abstraction.OperationResult.Test/Skopka.Abstraction.OperationResult.Test.csproj" />
   <Project Path="test/Skopka.Abstraction.Serialization.Tests/Skopka.Abstraction.Serialization.Tests.csproj" />
 </Solution>

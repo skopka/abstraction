@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <CandidateVersion Condition="'$(CandidateVersion)' == ''">0.3.0</CandidateVersion>
+  </PropertyGroup>
+  <!-- Intentionally install every package to check the distribution as a consumer. -->
+  <ItemGroup>
+    <PackageReference Include="Skopka.Abstraction" Version="$(CandidateVersion)" />
+    <PackageReference Include="Skopka.Abstraction.Data" Version="$(CandidateVersion)" />
+    <PackageReference Include="Skopka.Abstraction.OperationResult" Version="$(CandidateVersion)" />
+    <PackageReference Include="Skopka.Abstraction.Serialization" Version="$(CandidateVersion)" />
+    <PackageReference Include="Skopka.Abstraction.Feedback.Core" Version="$(CandidateVersion)" />
+    <PackageReference Include="Skopka.Abstraction.Feedback.Web" Version="$(CandidateVersion)" />
+    <PackageReference Include="Skopka.Abstraction.Feedback.Blazor" Version="$(CandidateVersion)" />
+    <PackageReference Include="Skopka.Abstraction.Feedback.Maui" Version="$(CandidateVersion)" />
+    <PackageReference Include="Skopka.Abstraction.Notifications.Core" Version="$(CandidateVersion)" />
+    <PackageReference Include="Skopka.Abstraction.Notifications.AspNetCore" Version="$(CandidateVersion)" />
+    <PackageReference Include="Skopka.Abstraction.Notifications.SignalR" Version="$(CandidateVersion)" />
+    <PackageReference Include="Skopka.Abstraction.Notifications.EntityFrameworkCore" Version="$(CandidateVersion)" />
+    <PackageReference Include="Skopka.Abstraction.Notifications.Web" Version="$(CandidateVersion)" />
+    <PackageReference Include="Skopka.Abstraction.Notifications.WebPush" Version="$(CandidateVersion)" />
+    <PackageReference Include="Skopka.Abstraction.Notifications.Email" Version="$(CandidateVersion)" />
+    <PackageReference Include="Skopka.Abstraction.Notifications.Telegram" Version="$(CandidateVersion)" />
+    <PackageReference Include="Skopka.Abstraction.Notifications.Firebase" Version="$(CandidateVersion)" />
+    <PackageReference Include="Skopka.Abstraction.Notifications.Webhook" Version="$(CandidateVersion)" />
+    <PackageReference Include="Skopka.Abstraction.Notifications.Windows" Version="$(CandidateVersion)" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.16" />
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.14" />
+  </ItemGroup>
+</Project>
