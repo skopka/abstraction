@@ -23,9 +23,9 @@ var back2 = b64url.FromBase64Url();
 
 ## Documentation
 
-- [Source documentation](https://github.com/skopka/abstraction/blob/v0.3.0/documentation/Base64.md)
+- [Source documentation](https://github.com/skopka/abstraction/blob/v0.3.1/documentation/Base64.md)
 
-Version 0.3.0 preserves the Data, OperationResult and Serialization APIs.
+Version 0.3.1 preserves the Data, OperationResult and Serialization APIs.
 
 Guides and API reference
 

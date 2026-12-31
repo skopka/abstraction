@@ -2,7 +2,7 @@
 
 A small collection of reusable .NET abstractions and primitives.
 
-**0.3.0** adds operation feedback and user notifications across 15 optional and core modules.
+**0.3.1** adds operation feedback and user notifications across 15 optional and core modules.
 
 [`Changelog`](CHANGELOG.md)
 
@@ -10,7 +10,7 @@ A small collection of reusable .NET abstractions and primitives.
 
 ## Documentation
 
-Version 0.3.0 preserves the Data, OperationResult and Serialization APIs.
+Version 0.3.1 preserves the Data, OperationResult and Serialization APIs.
 
 Guides and API reference
 

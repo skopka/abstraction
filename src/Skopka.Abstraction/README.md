@@ -19,7 +19,7 @@ dotnet add package Skopka.Abstraction
 
 ## Documentation
 
-See [Feedback and Notifications](https://github.com/skopka/abstraction/blob/v0.3.0/documentation/Feedback-Notifications.md) for examples and the available UI and delivery packages.
+See [Feedback and Notifications](https://github.com/skopka/abstraction/blob/v0.3.1/documentation/Feedback-Notifications.md) for examples and the available UI and delivery packages.
 
 Guides and API reference
 

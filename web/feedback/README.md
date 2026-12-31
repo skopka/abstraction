@@ -26,6 +26,6 @@ to include the React DOM test in addition to SSR. Set BROWSER_EXECUTABLE for a p
 
 ## Browser and React from NuGet
 
-Install `dotnet add package Skopka.Abstraction.Feedback.Web --version 0.3.0`. The package serves `feedback.js`, `feedback.css` and the React entry point `index.js` under `/_content/Skopka.Abstraction.Feedback.Web/`. A React host must resolve the bare `react` import using its existing bundler or import map. React itself is a peer dependency. The NuGet package also contains the complete adapter with TypeScript declarations in `react/`. Plain JavaScript needs neither React nor npm.
+Install `dotnet add package Skopka.Abstraction.Feedback.Web --version 0.3.1`. The package serves `feedback.js`, `feedback.css` and the React entry point `index.js` under `/_content/Skopka.Abstraction.Feedback.Web/`. A React host must resolve the bare `react` import using its existing bundler or import map. React itself is a peer dependency. The NuGet package also contains the complete adapter with TypeScript declarations in `react/`. Plain JavaScript needs neither React nor npm.
 
-In a standalone frontend use `npm install https://github.com/skopka/abstraction/releases/download/v0.3.0/skopka-feedback-react-0.3.0.tgz`.
+In a standalone frontend use `npm install https://github.com/skopka/abstraction/releases/download/v0.3.1/skopka-feedback-react-0.3.1.tgz`.

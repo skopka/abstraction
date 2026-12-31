@@ -44,14 +44,29 @@ const { chromium } = require('playwright');
     if (writes !== 1) throw new Error('Concurrent mutations were not blocked');
     await page.unroute('**/notifications/*/read');
     await page.getByLabel('Unread only').check();
+    let releasePrefs;
+    const pending = new Promise((resolve) => { releasePrefs = resolve; });
+    await page.route('**/notifications/preferences', async (route) => {
+      if (route.request().method() === 'GET') await pending;
+      await route.continue();
+    });
+    await page.getByRole('button', { name: 'Preferences', exact: true }).click();
+    if (await page.getByLabel('Time zone').isVisible()) throw new Error('Uninitialized form exposed');
+    await page.getByRole('button', { name: 'Preferences', exact: true }).click();
+    releasePrefs();
     await page.getByRole('button', { name: 'Preferences', exact: true }).click();
     await page.getByLabel('Muted categories (comma separated)').fill('news, updates');
     await page.getByLabel('Quiet hours start').fill('22:15');
     await page.getByLabel('Quiet hours end').fill('07:30');
+    const saved = page.waitForResponse(r => r.url().endsWith('/preferences') && r.request().method() === 'PUT');
     await page.getByRole('button', { name: 'Save preferences' }).click();
+    const response = await saved;
+    if (response.status() !== 204) throw new Error('Preferences HTTP ' + response.status() + ' ' + response.request().postData());
+    await page.evaluate(() => window.center.refresh());
     await page.getByText('Preferences saved').waitFor();
     await page.getByRole('button', { name: 'Preferences', exact: true }).click();
     await page.getByRole('button', { name: 'Preferences', exact: true }).click();
+    await page.getByLabel('Time zone').waitFor();
     if ((await page.getByLabel('Muted categories (comma separated)').inputValue()) !== 'news, updates')
       throw new Error('Preferences were not persisted');
     if ((await page.getByLabel('Quiet hours start').inputValue()) !== '22:15')

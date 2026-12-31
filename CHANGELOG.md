@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1
+
+- Wait for persisted notification preferences before accepting edits and keep the save result visible across refreshes.
+- Support existing MAUI view models with a bindable IsBusy indicator.
+
 ## 0.3.0
 
 - Add Feedback.Core, Web, Blazor, Maui and the React adapter with localized operation states.

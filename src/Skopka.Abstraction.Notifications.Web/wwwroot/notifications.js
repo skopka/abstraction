@@ -100,32 +100,53 @@ export function mountNotifications(root, options = {}) {
   save.dataset.mutation = '';
   save.textContent = t.save;
   form.append(save);
+  let preferenceGeneration = 0;
+  const preferenceStatus = document.createElement('p');
+  preferenceStatus.setAttribute('role', 'status');
+  preferenceStatus.hidden = true;
+  form.append(preferenceStatus);
   const preferences = action(t.preferences, async () => {
-    form.hidden = !form.hidden;
-    preferences.setAttribute('aria-expanded', String(!form.hidden));
-    if (!form.hidden)
-      try {
-        const p = await (await request(`${base}/preferences`)).json();
-        if (disposed) return;
-        fields.disabledChannels.value = (p.disabledChannels || []).join(', ');
-        fields.mutedCategories.value = (p.mutedCategories || []).join(', ');
-        fields.quietStart.value = p.quietStart?.slice(0, 5) || '';
-        fields.quietEnd.value = p.quietEnd?.slice(0, 5) || '';
-        fields.timeZoneId.value = p.timeZoneId || 'UTC';
-      } catch {
-        clearOnError();
-      }
+    const opening = preferences.getAttribute('aria-expanded') !== 'true';
+    const current = ++preferenceGeneration;
+    preferences.setAttribute('aria-expanded', String(opening));
+    form.hidden = true;
+    preferenceStatus.hidden = true;
+    preferenceStatus.textContent = '';
+    if (!opening) {
+      preferences.removeAttribute('aria-busy');
+      return;
+    }
+    preferences.setAttribute('aria-busy', 'true');
+    try {
+      const p = await (await request(`${base}/preferences`)).json();
+      if (disposed || current !== preferenceGeneration) return;
+      fields.disabledChannels.value = (p.disabledChannels || []).join(', ');
+      fields.mutedCategories.value = (p.mutedCategories || []).join(', ');
+      fields.quietStart.value = p.quietStart?.slice(0, 5) || '';
+      fields.quietEnd.value = p.quietEnd?.slice(0, 5) || '';
+      fields.timeZoneId.value = p.timeZoneId || 'UTC';
+      form.hidden = false;
+    } catch {
+      if (!disposed && current === preferenceGeneration) clearOnError();
+    } finally {
+      if (current === preferenceGeneration) preferences.removeAttribute('aria-busy');
+    }
   });
   preferences.setAttribute('aria-expanded', 'false');
+  form.addEventListener('input', () => {
+    preferenceStatus.hidden = true;
+    preferenceStatus.textContent = '';
+  });
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (busy) return;
+    if (busy || form.hidden) return;
+    const current = preferenceGeneration;
     const names = (value) =>
         value
           .split(',')
           .map((x) => x.trim())
           .filter(Boolean),
-      time = (value) => (value ? `${value}:00` : null);
+      time = (value) => (value ? `${value.slice(0, 5)}:00` : null);
     const body = {
       disabledChannels: names(fields.disabledChannels.value),
       mutedCategories: names(fields.mutedCategories.value),
@@ -133,14 +154,21 @@ export function mountNotifications(root, options = {}) {
       quietEnd: time(fields.quietEnd.value),
       timeZoneId: fields.timeZoneId.value,
     };
+    preferences.disabled = true;
+    for (const field of Object.values(fields)) field.disabled = true;
     await write(async () => {
       await request(`${base}/preferences`, {
         method: 'PUT',
         headers: { RequestVerificationToken: token, 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       });
-      if (!disposed) status.textContent = t.saved;
+      if (!disposed && current === preferenceGeneration) {
+        preferenceStatus.hidden = false;
+        preferenceStatus.textContent = t.saved;
+      }
     });
+    preferences.disabled = false;
+    for (const field of Object.values(fields)) field.disabled = false;
   });
   controls.append(all, prev, next, preferences);
   panel.append(status, filterLabel, list, controls, form);
@@ -169,6 +197,8 @@ export function mountNotifications(root, options = {}) {
     return r;
   }
   function clearOnError() {
+    preferenceGeneration++;
+    preferences.removeAttribute('aria-busy');
     form.reset();
     form.hidden = true;
     preferences.setAttribute('aria-expanded', 'false');

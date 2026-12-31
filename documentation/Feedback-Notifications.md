@@ -1,6 +1,6 @@
 # Feedback and Notifications
 
-Version `0.3.0` for .NET 10, Apache 2.0. Install the core library with `dotnet add package Skopka.Abstraction --version 0.3.0`. The source build instructions below use a local feed.
+Version `0.3.1` for .NET 10, Apache 2.0. Install the core library with `dotnet add package Skopka.Abstraction --version 0.3.1`. The source build instructions below use a local feed.
 
 **Feedback** belongs to an action and disappears with the view. **Notifications**
 stores an event for an authorized recipient. A save can show a brief success
@@ -15,7 +15,7 @@ Its fixed demo identity must never be deployed.
 ```sh
 dotnet restore
 dotnet test -c Release
-dotnet pack -c Release -p:Version=0.3.0 -o artifacts/nuget
+dotnet pack -c Release -p:Version=0.3.1 -o artifacts/nuget
 dotnet restore samples/LocalDemo --source artifacts/nuget --source https://api.nuget.org/v3/index.json
 dotnet run --no-restore --project samples/LocalDemo -- --check
 dotnet run --no-restore --project samples/LocalDemo
@@ -230,6 +230,8 @@ No provider credentials are needed.
 
 ## Browser and React from NuGet
 
-Install `dotnet add package Skopka.Abstraction.Feedback.Web --version 0.3.0`. The package serves `feedback.js`, `feedback.css` and the React entry point `index.js` under `/_content/Skopka.Abstraction.Feedback.Web/`. A React host must resolve the bare `react` import using its existing bundler or import map. React itself is a peer dependency. The NuGet package also contains the complete adapter with TypeScript declarations in `react/`. Plain JavaScript needs neither React nor npm.
+Install `dotnet add package Skopka.Abstraction.Feedback.Web --version 0.3.1`. The package serves `feedback.js`, `feedback.css` and the React entry point `index.js` under `/_content/Skopka.Abstraction.Feedback.Web/`. A React host must resolve the bare `react` import using its existing bundler or import map. React itself is a peer dependency. The NuGet package also contains the complete adapter with TypeScript declarations in `react/`. Plain JavaScript needs neither React nor npm.
 
-In a standalone frontend use `npm install https://github.com/skopka/abstraction/releases/download/v0.3.0/skopka-feedback-react-0.3.0.tgz`.
+In a standalone frontend use `npm install https://github.com/skopka/abstraction/releases/download/v0.3.1/skopka-feedback-react-0.3.1.tgz`.
+
+With an existing MAUI view model, bind `FeedbackIndicator.IsBusy` directly. The parameterless constructor supports XAML. The web inbox now waits for saved preferences before accepting input and preserves the confirmation across inbox refreshes.
