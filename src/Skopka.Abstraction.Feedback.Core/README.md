@@ -19,3 +19,7 @@ Import `Skopka.Abstraction.Feedback`. Supply a localization function for `succes
 Use `Info`, `Success`, `Warning`, `Error`, or `Show(text, status)` to publish already-localized messages independently of operations. `Show(result, localize)` displays localized codes from an existing result. `ExecuteAsync` is an alias for `RunAsync`.
 
 `attempts` defaults to one and includes the initial attempt. Both failure results and exceptions are retried; enable retries only for safe-to-repeat operations. Cancellation is not retried. A confirmation callback returning false cancels the call with `OperationCanceledException`. `Queue` serializes calls sharing a key; waiting calls can cancel. `Deduplicate` shares the first caller's operation, options, and cancellation token. Later callers can cancel their own wait, but cannot cancel the underlying work; the first caller's token can cancel the shared work. Queue entries are released after their final user. Dispose or unsubscribe UI observers when no longer needed.
+
+## License
+
+[MIT](https://github.com/skopka/abstraction/blob/v0.3.2/LICENSE). Include the copyright and permission notice when redistributing this package.

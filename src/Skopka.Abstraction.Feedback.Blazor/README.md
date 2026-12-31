@@ -15,3 +15,7 @@ Set the CSS custom properties `--sk-feedback-layer`, `--sk-feedback-surface` and
 The host queues messages in order, displays progress and keeps errors until dismissed.
 
 Both Blazor Server and WebAssembly are supported. Reference the application stylesheet bundle to enable scoped CSS.
+
+## License
+
+[MIT](https://github.com/skopka/abstraction/blob/v0.3.2/LICENSE). Include the copyright and permission notice when redistributing this package.

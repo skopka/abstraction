@@ -18,3 +18,7 @@ The default is inbox only. Set Channels to transport names such as `email`
 and call `new NotificationDispatcher(store, channels).DispatchAsync()` periodically.
 The memory store is non-durable. Use Notifications.EntityFrameworkCore for persistence.
 Deliveries are at least once. See the repository guide for retry, schedule and opt-out semantics.
+
+## License
+
+[MIT](https://github.com/skopka/abstraction/blob/v0.3.2/LICENSE). Include the copyright and permission notice when redistributing this package.

@@ -23,3 +23,7 @@ injection register AddDbContext&lt;NotificationDbContext&gt; and AddScoped&lt;IN
 before AddSkopkaNotifications. Each enqueue transaction covers one notification
 and all of its channel jobs. It does not enlist the caller's business transaction.
 Include all three tables in retention, backup and user-removal policies.
+
+## License
+
+[MIT](https://github.com/skopka/abstraction/blob/v0.3.2/LICENSE). Include the copyright and permission notice when redistributing this package.

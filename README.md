@@ -2,7 +2,7 @@
 
 A small collection of reusable .NET abstractions and primitives.
 
-**0.3.1** adds operation feedback and user notifications across 15 optional and core modules.
+**0.3.2** is distributed under the [MIT License](https://github.com/skopka/abstraction/blob/v0.3.2/LICENSE). Include the copyright and permission notice when redistributing the code. Earlier releases retain their original licenses.
 
 [`Changelog`](CHANGELOG.md)
 
@@ -10,7 +10,7 @@ A small collection of reusable .NET abstractions and primitives.
 
 ## Documentation
 
-Version 0.3.1 preserves the Data, OperationResult and Serialization APIs.
+Version 0.3.2 preserves the Data, OperationResult and Serialization APIs.
 
 Guides and API reference
 
@@ -60,7 +60,7 @@ Documentation:
 
 Use **Feedback** for progress, confirmation, cancellation and safe localized results.
 Use **Notifications** for a recipient's inbox, optional persistence, scheduling and delivery.
-Install only the renderer or provider you need. The implementation is open source under Apache 2.0.
+Install only the renderer or provider you need. The implementation is open source under MIT.
 
 - [Installation, package matrix and working examples](documentation/Feedback-Notifications.md)
 - [Установка и примеры на русском](documentation/Feedback-Notifications.ru.md)
@@ -76,4 +76,4 @@ and Notifications.Core. Database, UI and delivery integrations are separate pack
 
 ## License
 
-Licensed under the **Apache License 2.0**. See the `LICENSE` file.
+Licensed under the **MIT License**. See the `LICENSE` file.

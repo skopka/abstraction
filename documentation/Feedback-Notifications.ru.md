@@ -1,6 +1,6 @@
 # Feedback и Notifications
 
-Версия `0.3.1` для .NET 10, лицензия Apache 2.0. Установите основные библиотеки командой `dotnet add package Skopka.Abstraction --version 0.3.1`. Инструкция по сборке из исходников ниже использует локальный каталог NuGet.
+Версия `0.3.2` для .NET 10, лицензия MIT. Установите основные библиотеки командой `dotnet add package Skopka.Abstraction --version 0.3.2`. Инструкция по сборке из исходников ниже использует локальный каталог NuGet.
 
 **Feedback** показывает ход и результат действия. **Notifications** сохраняет события для получателя. Например, после сохранения настроек достаточно короткой плашки. При смене пароля приложение может дополнительно записать в ленту событие безопасности.
 
@@ -11,7 +11,7 @@
 ```sh
 dotnet restore
 dotnet test -c Release
-dotnet pack -c Release -p:Version=0.3.1 -o artifacts/nuget
+dotnet pack -c Release -p:Version=0.3.2 -o artifacts/nuget
 dotnet restore samples/LocalDemo --source artifacts/nuget --source https://api.nuget.org/v3/index.json
 dotnet run --no-restore --project samples/LocalDemo -- --check
 dotnet run --no-restore --project samples/LocalDemo
@@ -226,9 +226,9 @@ SMTP, VAPID и сервисных аккаунтов отдельно от ис�
 
 ## Браузер и React через NuGet
 
-Установите `dotnet add package Skopka.Abstraction.Feedback.Web --version 0.3.1`. В каталоге `/_content/Skopka.Abstraction.Feedback.Web/` доступны `feedback.js`, `feedback.css` и модуль React `index.js`. Для обычного JavaScript не нужны ни React, ни npm. Приложение на React предоставляет собственный React 18+ через сборщик или карту импортов. В самом NuGet-пакете каталог `react/` содержит адаптер с типами TypeScript.
+Установите `dotnet add package Skopka.Abstraction.Feedback.Web --version 0.3.2`. В каталоге `/_content/Skopka.Abstraction.Feedback.Web/` доступны `feedback.js`, `feedback.css` и модуль React `index.js`. Для обычного JavaScript не нужны ни React, ни npm. Приложение на React предоставляет собственный React 18+ через сборщик или карту импортов. В самом NuGet-пакете каталог `react/` содержит адаптер с типами TypeScript.
 
-Для отдельного фронтенда выполните `npm install https://github.com/skopka/abstraction/releases/download/v0.3.1/skopka-feedback-react-0.3.1.tgz`.
+Для отдельного фронтенда выполните `npm install https://github.com/skopka/abstraction/releases/download/v0.3.2/skopka-feedback-react-0.3.2.tgz`.
 
 В MAUI свойство `FeedbackIndicator.IsBusy` можно привязать к существующей модели экрана через XAML без создания FeedbackRunner. Веб-форма разрешает ввод после загрузки настроек и сохраняет подтверждение при обновлении ленты.
 

@@ -36,7 +36,7 @@ jobs:
           npm pack --dry-run ./web/feedback
       - name: Validate packed consumers
         run: |
-          dotnet pack -c Release --no-restore -p:Version=0.3.1 -o artifacts/nuget
+          dotnet pack -c Release --no-restore -p:Version=0.3.2 -o artifacts/nuget
           dotnet restore samples/LocalDemo -p:RestoreAdditionalProjectSources="$PWD/artifacts/nuget"
           dotnet run --no-restore --project samples/LocalDemo -- --check
           dotnet publish samples/LocalDemo -c Release --no-restore -o artifacts/site

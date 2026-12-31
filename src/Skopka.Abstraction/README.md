@@ -19,7 +19,7 @@ dotnet add package Skopka.Abstraction
 
 ## Documentation
 
-See [Feedback and Notifications](https://github.com/skopka/abstraction/blob/v0.3.1/documentation/Feedback-Notifications.md) for examples and the available UI and delivery packages.
+See [Feedback and Notifications](https://github.com/skopka/abstraction/blob/v0.3.2/documentation/Feedback-Notifications.md) for examples and the available UI and delivery packages.
 
 Guides and API reference
 
@@ -27,3 +27,7 @@ Guides and API reference
 - [English guide](https://products.skopka.ru/guides/en/abstraction.html)
 - [Russian guide](https://products.skopka.ru/guides/ru/abstraction.html)
 - [API reference](https://products.skopka.ru/api/abstraction/index.html)
+
+## License
+
+[MIT](https://github.com/skopka/abstraction/blob/v0.3.2/LICENSE). Include the copyright and permission notice when redistributing this package.

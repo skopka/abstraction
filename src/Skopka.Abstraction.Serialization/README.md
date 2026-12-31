@@ -20,9 +20,9 @@ dotnet add package Skopka.Abstraction.Serialization
 
 ## Documentation
 
-- [Source documentation](https://github.com/skopka/abstraction/blob/v0.3.1/documentation/Optional.md)
+- [Source documentation](https://github.com/skopka/abstraction/blob/v0.3.2/documentation/Optional.md)
 
-Version 0.3.1 preserves the Data, OperationResult and Serialization APIs.
+Version 0.3.2 preserves the Data, OperationResult and Serialization APIs.
 
 Guides and API reference
 
@@ -30,3 +30,7 @@ Guides and API reference
 - [English guide](https://products.skopka.ru/guides/en/abstraction.html)
 - [Russian guide](https://products.skopka.ru/guides/ru/abstraction.html)
 - [API reference](https://products.skopka.ru/api/abstraction/index.html)
+
+## License
+
+[MIT](https://github.com/skopka/abstraction/blob/v0.3.2/LICENSE). Include the copyright and permission notice when redistributing this package.

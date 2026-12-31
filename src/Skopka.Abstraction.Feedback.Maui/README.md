@@ -16,3 +16,7 @@ on the UI thread for progress, a dismissible message queue and a native activity
 Place the view in the desired region of your page and call Dispose when permanently removed.
 
 For an existing view model use `<feedback:FeedbackIndicator IsBusy="{Binding IsBusy}" />` with `xmlns:feedback="clr-namespace:Skopka.Abstraction.Feedback.Maui;assembly=Skopka.Abstraction.Feedback.Maui"`. The parameterless constructor requires no runner.
+
+## License
+
+[MIT](https://github.com/skopka/abstraction/blob/v0.3.2/LICENSE). Include the copyright and permission notice when redistributing this package.

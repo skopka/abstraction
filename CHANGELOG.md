@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2
+
+- Release the packages under the MIT License. Earlier releases retain their original terms. The browser and React adapter is also licensed under MIT.
+- No changes to public APIs or data formats.
+
 ## 0.3.1
 
 - Support browser-wasm without a server runtime pack for Feedback.Blazor, Feedback.Web and Notifications.Web.
