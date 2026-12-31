@@ -2,6 +2,7 @@
 
 ## 0.3.1
 
+- Support browser-wasm without a server runtime pack for Feedback.Blazor, Feedback.Web and Notifications.Web.
 - Wait for persisted notification preferences before accepting edits and keep the save result visible across refreshes.
 - Support existing MAUI view models with a bindable IsBusy indicator.
 

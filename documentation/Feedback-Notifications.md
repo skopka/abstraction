@@ -235,3 +235,5 @@ Install `dotnet add package Skopka.Abstraction.Feedback.Web --version 0.3.1`. Th
 In a standalone frontend use `npm install https://github.com/skopka/abstraction/releases/download/v0.3.1/skopka-feedback-react-0.3.1.tgz`.
 
 With an existing MAUI view model, bind `FeedbackIndicator.IsBusy` directly. The parameterless constructor supports XAML. The web inbox now waits for saved preferences before accepting input and preserves the confirmation across inbox refreshes.
+
+The [WebAssembly sample](../samples/BrowserWasm/App.razor) uses the Blazor adapter and both web libraries without a server runtime. Run `dotnet run --project samples/BrowserWasm` with the matching packages available.

@@ -1,0 +1,11 @@
+@using Skopka.Abstraction.Feedback
+@using Skopka.Abstraction.Feedback.Blazor
+@using Microsoft.AspNetCore.Components.Web
+
+<button @onclick="ShowResult">Save</button>
+<FeedbackHost Runner="@runner" />
+
+@code {
+    private readonly FeedbackRunner runner = new();
+    private void ShowResult() => runner.Success("Saved");
+}

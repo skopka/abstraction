@@ -37,7 +37,9 @@ jobs:
       - name: Validate packed consumers
         run: |
           dotnet pack -c Release --no-restore -p:Version=0.3.1 -o artifacts/nuget
-          dotnet restore samples/LocalDemo --source artifacts/nuget --source https://api.nuget.org/v3/index.json
+          dotnet restore samples/LocalDemo -p:RestoreAdditionalProjectSources="$PWD/artifacts/nuget"
           dotnet run --no-restore --project samples/LocalDemo -- --check
           dotnet publish samples/LocalDemo -c Release --no-restore -o artifacts/site
           node samples/LocalDemo/check.cjs
+          dotnet restore samples/BrowserWasm -p:RestoreAdditionalProjectSources="$PWD/artifacts/nuget"
+          dotnet build samples/BrowserWasm -c Release --no-restore

@@ -231,3 +231,5 @@ SMTP, VAPID и сервисных аккаунтов отдельно от ис�
 Для отдельного фронтенда выполните `npm install https://github.com/skopka/abstraction/releases/download/v0.3.1/skopka-feedback-react-0.3.1.tgz`.
 
 В MAUI свойство `FeedbackIndicator.IsBusy` можно привязать к существующей модели экрана через XAML без создания FeedbackRunner. Веб-форма разрешает ввод после загрузки настроек и сохраняет подтверждение при обновлении ленты.
+
+[Пример WebAssembly](../samples/BrowserWasm/App.razor) подключает Blazor и обе веб-библиотеки без серверной среды исполнения. Запустите `dotnet run --project samples/BrowserWasm` после установки пакетов.

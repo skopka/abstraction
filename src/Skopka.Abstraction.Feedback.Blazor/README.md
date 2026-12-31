@@ -13,3 +13,5 @@ Include your application’s generated scoped CSS bundle and enable interactive 
 Set the CSS custom properties `--sk-feedback-layer`, `--sk-feedback-surface` and
 `--sk-feedback-error` to match the surrounding application. Keep the runner per circuit.
 The host queues messages in order, displays progress and keeps errors until dismissed.
+
+Both Blazor Server and WebAssembly are supported. Reference the application stylesheet bundle to enable scoped CSS.
